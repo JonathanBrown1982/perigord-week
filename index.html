@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Périgord Week · 14–21 August 2026</title>
+<style>
+  :root{
+    --plum:#5a2340;        /* Bergerac wine */
+    --plum-soft:#7d3e63;
+    --wine:#8c1d3f;
+    --stone:#e9dcc4;       /* Périgord limestone */
+    --stone-deep:#d8c6a4;
+    --paper:#f7f0e2;
+    --ink:#2b2620;
+    --ink-soft:#6c6053;
+    --green:#4c6b40;       /* oak & vine */
+    --gold:#b3812f;        /* walnut / foie gras */
+    --river:#5f8296;       /* Dordogne */
+    --line:#e0d2b7;
+    --shadow:0 10px 34px rgba(70,45,30,.12);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.62}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  a{color:var(--plum-soft)}
+  img{max-width:100%}
+
+  /* ---------- HERO ---------- */
+  header.hero{position:relative;color:#fbf3e4;text-align:center;overflow:hidden;
+    background:linear-gradient(180deg,rgba(40,16,30,.72),rgba(50,24,40,.78)),
+               linear-gradient(135deg,#5a2340,#7d3e63 60%,#8c1d3f);
+    padding:0 22px}
+  .hero-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:0}
+  .hero-inner{position:relative;z-index:1;padding:66px 0 58px}
+  .crest{width:60px;height:60px;margin:0 auto 18px;display:block}
+  .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;opacity:.9;margin:0 0 14px;font-family:var(--sans)}
+  header.hero h1{font-size:3rem;line-height:1.05;margin:0 0 10px;font-weight:600;letter-spacing:.5px}
+  header.hero .sub{font-size:1.06rem;opacity:.95;margin:5px 0}
+  .party{margin-top:20px;font-size:.98rem;opacity:.95;line-height:1.7}
+  .party b{color:#f6d9a6}
+
+  /* ---------- NAV ---------- */
+  nav.toc{position:sticky;top:0;z-index:20;background:rgba(90,35,64,.97);backdrop-filter:blur(6px);
+    display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:9px 10px;font-family:var(--sans);font-size:.8rem}
+  nav.toc a{color:#f3e6d0;text-decoration:none;padding:5px 10px;border-radius:7px;white-space:nowrap}
+  nav.toc a:hover{background:rgba(255,255,255,.14)}
+
+  main{padding:6px 0 40px}
+  section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  h2{font-size:1.85rem;color:var(--plum);margin:0 0 6px;display:flex;align-items:center;gap:13px;line-height:1.15}
+  h2 .em{font-size:1.4rem}
+  .lead{color:var(--ink-soft);margin:0 0 20px;font-size:1.04rem;max-width:70ch}
+  h3{font-size:1.2rem;margin:24px 0 6px;color:var(--green)}
+  p{margin:9px 0}
+
+  .tag{display:inline-block;font-family:var(--sans);font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;
+    padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:1px}
+  .tag.mkt{background:#efdcec;color:var(--plum)}
+  .tag.night{background:#241c34;color:#e7d6ff}
+  .tag.hol{background:#f8e4c6;color:#9a5a12}
+  .tag.rest{background:#dfeada;color:var(--green)}
+  .tag.star{background:#f5e2bd;color:#8a5a12}
+
+  /* map frames */
+  .mapwrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#fff;margin:14px 0}
+  .mapwrap iframe{display:block;width:100%;height:360px;border:0}
+  .mapbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#fff;font-family:var(--sans);font-size:.85rem;flex-wrap:wrap}
+  .btn{display:inline-block;font-family:var(--sans);font-size:.82rem;font-weight:600;text-decoration:none;
+    background:var(--plum);color:#fdf3e2;padding:8px 15px;border-radius:9px;border:0;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--wine)}
+  .btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--stone-deep)}
+  .btn.ghost:hover{background:var(--stone)}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .cards.three{grid-template-columns:1fr 1fr 1fr}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .card h4{margin:0 0 4px;color:var(--plum);font-size:1.08rem}
+  .card .dist{font-family:var(--sans);font-size:.74rem;color:#9a856a;text-transform:uppercase;letter-spacing:.06em}
+  .card p{font-size:.95rem;margin:8px 0 0}
+
+  .note{background:#f4ead6;border-left:4px solid var(--gold);padding:13px 17px;border-radius:0 12px 12px 0;margin:18px 0;font-size:.97rem}
+  .note.river{background:#e7eef1;border-color:var(--river)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  ul.tidy{margin:8px 0;padding-left:20px}
+  ul.tidy li{margin:6px 0;font-size:.97rem}
+
+  /* market calendar */
+  .cal{display:grid;gap:12px;margin:18px 0}
+  .day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:88px 1fr;gap:6px 16px;align-items:start}
+  .day .dow{font-weight:700;color:var(--plum);font-size:1.05rem;font-family:var(--sans)}
+  .day .dnum{color:#8a7c6d;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-family:var(--sans)}
+  .day h4{margin:0 0 3px;font-size:1.09rem}
+  .day .meta{color:#75685a;font-size:.93rem;margin:2px 0 0}
+  .day .eat{font-size:.9rem;margin:7px 0 0;color:var(--green)}
+  .day .eat b{color:var(--green)}
+  .day.star{border-color:var(--gold);background:linear-gradient(180deg,#fffdf6,#fff)}
+  .day.travel{background:#f1ead d;background:#f1e9d9}
+
+  /* generator */
+  .gen{background:linear-gradient(135deg,#3d1a2e,#5a2340);color:#fbeede;border-radius:18px;padding:24px 22px;box-shadow:var(--shadow);margin:16px 0}
+  .gen h3{color:#f6d9a6;margin:0 0 4px}
+  .gen p.g-lead{color:#e9d3c4;font-size:.95rem;margin:0 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chip{font-family:var(--sans);font-size:.8rem;padding:6px 13px;border-radius:999px;border:1.5px solid rgba(246,217,166,.5);
+    background:transparent;color:#f6e6cf;cursor:pointer;transition:.15s}
+  .chip.active,.chip:hover{background:#f6d9a6;color:#4a1f36;border-color:#f6d9a6}
+  .gen-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .btn.spin{background:#f6d9a6;color:#4a1f36;font-size:.92rem;padding:11px 22px}
+  .btn.spin:hover{background:#fff}
+  .result{background:rgba(255,255,255,.08);border:1px solid rgba(246,217,166,.35);border-radius:14px;padding:20px;min-height:118px}
+  .result .r-cat{font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#f6d9a6}
+  .result h4{margin:6px 0 4px;font-size:1.4rem;color:#fff}
+  .result .r-dist{font-family:var(--sans);font-size:.82rem;color:#e4c9b4;margin-bottom:8px}
+  .result p{margin:0;color:#f2e6d8;font-size:.98rem}
+  .result.empty{display:flex;align-items:center;justify-content:center;color:#e9d3c4;font-style:italic}
+
+  /* history */
+  .era{display:grid;grid-template-columns:150px 1fr;gap:8px 22px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .era:last-child{border-bottom:none}
+  .era .when{font-family:var(--sans);font-weight:700;color:var(--gold);font-size:.86rem;letter-spacing:.04em;padding-top:3px}
+  .era h4{margin:0 0 4px;color:var(--plum);font-size:1.12rem}
+  .era p{margin:4px 0;font-size:.97rem;color:#4c443b}
+
+  .foot{padding:30px 22px 54px;text-align:center;color:#8a7c6d;font-size:.85rem;font-family:var(--sans)}
+  .foot .rule{width:64px;height:3px;background:var(--gold);margin:0 auto 16px;border-radius:2px}
+
+  @media(max-width:720px){
+    .cards,.cards.three,.two{grid-template-columns:1fr}
+    header.hero h1{font-size:2.1rem}
+    .era{grid-template-columns:1fr}
+    .day{grid-template-columns:1fr}
+    .day .date{display:flex;gap:10px;align-items:baseline}
+  }
+  @media print{
+    nav.toc{display:none}
+    body{background:#fff}
+    .gen{background:#5a2340!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .mapwrap iframe{height:260px}
+    section{page-break-inside:avoid}
+    .card,.day{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <!-- Local scene: river, vines, château & cave arch, rendered as SVG (no external images to break) -->
+  <svg class="hero-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7d3e63"/><stop offset="1" stop-color="#3d1a2e"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="520" fill="url(#sky)"/>
+    <!-- distant cliffs -->
+    <path d="M0,250 L120,190 L240,240 L360,180 L520,250 L680,200 L840,250 L1000,195 L1200,250 L1200,520 L0,520 Z" fill="#4a2039" opacity=".7"/>
+    <!-- château silhouette -->
+    <g fill="#2f1626" opacity=".85">
+      <rect x="150" y="150" width="34" height="120"/><rect x="184" y="120" width="70" height="150"/>
+      <rect x="254" y="150" width="34" height="120"/><polygon points="150,150 167,120 184,150"/>
+      <polygon points="254,150 271,120 288,150"/><polygon points="184,120 219,86 254,120"/>
+    </g>
+    <!-- vines -->
+    <g stroke="#2f1626" stroke-width="3" opacity=".5">
+      <line x1="900" y1="300" x2="900" y2="230"/><line x1="950" y1="300" x2="950" y2="230"/>
+      <line x1="1000" y1="300" x2="1000" y2="230"/><line x1="1050" y1="300" x2="1050" y2="230"/>
+      <line x1="880" y1="250" x2="1070" y2="250"/>
+    </g>
+    <!-- river -->
+    <path d="M0,340 C300,300 500,400 760,350 C980,308 1080,380 1200,350 L1200,520 L0,520 Z" fill="#3a5a6b" opacity=".85"/>
+    <path d="M0,360 C300,325 520,420 780,372 C1000,332 1090,398 1200,372" fill="none" stroke="#7fa6b8" stroke-width="2" opacity=".5"/>
+  </svg>
+  <div class="hero-inner wrap">
+    <svg class="crest" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="#f6d9a6" stroke-width="2"/>
+      <path d="M32 14 C24 24 24 40 32 50 C40 40 40 24 32 14 Z" fill="#f6d9a6" opacity=".9"/>
+      <line x1="32" y1="16" x2="32" y2="48" stroke="#5a2340" stroke-width="2"/>
+    </svg>
+    <p class="kicker">A Family Week in the Dordogne</p>
+    <h1>Périgord — Table &amp; Market</h1>
+    <p class="sub">La Librairie · Le Manoir de Beauregard · Clermont-de-Beauregard</p>
+    <p class="sub">Friday 14 – Friday 21 August 2026</p>
+    <p class="party"><b>Jonathan &amp; Sarah</b> with <b>Zennor (11)</b> &amp; <b>Felix (8)</b> &nbsp;·&nbsp; <b>Victoria &amp; Adam</b> with <b>Florence (5)</b><br>Four food-lovers, three explorers, and a summer of cliffs, caves, vines and market baskets.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#area">The area</a>
+  <a href="#down">Drive down</a>
+  <a href="#markets">Market week</a>
+  <a href="#generator">Day-trip generator</a>
+  <a href="#caves">Caves &amp; castles</a>
+  <a href="#bikes">Bike hire</a>
+  <a href="#eat">Eating</a>
+  <a href="#history">History</a>
+  <a href="#back">Drive home</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== LOCAL AREA MAP ===================== -->
+  <section id="area">
+    <h2><span class="em">📍</span> Your corner of the Périgord</h2>
+    <p class="lead">You're perfectly placed between the vineyards of the <b>Périgord Pourpre</b> (Bergerac, ~30 min south) and the caves and castles of the <b>Périgord Noir</b> (Sarlat, ~1 hr east). Périgueux and its Roman past sit ~30 min north. Here's the lie of the land.</p>
+    <div class="mapwrap">
+      <iframe loading="lazy" title="Le Manoir de Beauregard and surrounding area" src="https://maps.google.com/maps?q=Le%20Manoir%20de%20Beauregard%2C%20Clermont-de-Beauregard&z=10&output=embed"></iframe>
+      <div class="mapbar">
+        <span>Clermont-de-Beauregard · Bergerac · Périgueux · Vergt · Issigeac</span>
+        <a class="btn ghost" href="https://www.google.com/maps/search/Le+Manoir+de+Beauregard,+Clermont-de-Beauregard" target="_blank" rel="noopener">Open area map ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DRIVE DOWN ===================== -->
+  <section id="down">
+    <h2><span class="em">🚗</span> The drive down · Cherbourg → the Manoir</h2>
+    <p class="lead">Brittany Ferries to <b>Cherbourg</b> (booking ref <b>XJ90648</b>), then ~699 km / about 7h20 of driving on the A28 route. With the family and two proper stops, plan on arriving in the evening.</p>
+    <div class="mapwrap">
+      <iframe loading="lazy" title="Route from Cherbourg to Le Manoir de Beauregard" src="https://maps.google.com/maps?saddr=Cherbourg-en-Cotentin&daddr=Le%20Manoir%20de%20Beauregard%2C%20Clermont-de-Beauregard&output=embed"></iframe>
+      <div class="mapbar">
+        <span>Cherbourg → Bayeux → Le Mans → Tours → Poitiers → Périgueux → the Manoir</span>
+        <a class="btn" href="https://www.google.com/maps/dir/Cherbourg-en-Cotentin/Le+Manoir+de+Beauregard,+Clermont-de-Beauregard" target="_blank" rel="noopener">Directions ↗</a>
+      </div>
+    </div>
+    <div class="note"><b>⛴ Crossing &amp; timing.</b> Your arrival day is Friday 14th, so this is almost certainly the <b>overnight Portsmouth → Cherbourg</b> sailing, docking early morning. <b>Please confirm the exact time on the PDF e-ticket</b> — I couldn't open it. If it lands ~08:00: clear the port, coffee in Bayeux ~09:30, lunch near Tours ~13:00, and roll up to the Manoir late afternoon / early evening.</div>
+    <div class="cards three">
+      <div class="card"><div class="dist">Breakfast · ~1 hr in</div><h4>Bayeux</h4><p>Just off the N13 and lovely — cathedral, mill stream, cobbles. <b>Le Café Cuillère</b> for coffee; brasseries on Place Saint-Patrice for a proper breakfast.</p></div>
+      <div class="card"><div class="dist">Lunch · ~4½ hrs in</div><h4>Sainte-Maure-de-Touraine</h4><p><b>La Table des Halles</b> (~€20) or the village <b>Auberge Jeanne d'Arc</b> at Sainte-Catherine-de-Fierbois. Or a Loire picnic at Tours.</p></div>
+      <div class="card"><div class="dist">Late lunch · ~30 min out</div><h4>Périgueux</h4><p>If you're running late, stop here — a superb food town with a covered market. Do your first big shop and arrive with a full fridge.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== MARKET WEEK ===================== -->
+  <section id="markets">
+    <h2><span class="em">🧺</span> Your market week — with where to eat</h2>
+    <p class="lead">The whole point of being here. Markets are morning affairs: go early, park outside the village, bring baskets and cash. Each day below pairs the market with a good local table.</p>
+    <div class="cal">
+
+      <div class="day travel">
+        <div><div class="dow">Fri</div><div class="dnum">14 Aug</div></div>
+        <div><h4>Arrival &amp; settle in</h4><p class="meta">Long drive down; provisions from Périgueux en route. Easy supper at the gîte or a booked table nearby.</p></div>
+      </div>
+
+      <div class="day">
+        <div><div class="dow">Sat</div><div class="dnum">15 Aug</div></div>
+        <div>
+          <h4><span class="tag mkt">Market</span><span class="tag hol">Fête</span>Bergerac — big Saturday market</h4>
+          <p class="meta">~30 min. Covered market + stalls around the old town and the Cyrano statue. <b>15 Aug is Assumption</b> (national holiday) — festive but busy; some non-food shops shut.</p>
+          <p class="eat">🍴 Eat: <b>La Table du Marché</b> by the covered market, or old-town bistros; riverside terraces for later.</p>
+        </div>
+      </div>
+
+      <div class="day star">
+        <div><div class="dow">Sun</div><div class="dnum">16 Aug</div></div>
+        <div>
+          <h4><span class="tag star">Unmissable</span>Issigeac — the Sunday market</h4>
+          <p class="meta">~40 min. One of France's great markets, winding through a circular medieval village: cheese, charcuterie, oysters, rôtisserie, strawberries. Arrive by 9:30.</p>
+          <p class="eat">🍴 Eat: <b>La Brucelière</b> (refined, in old stone) for the grown-ups, <b>Le Bouchon Médiéval</b> or <b>Chez Alain</b> on the square for an easy family lunch.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div><div class="dow">Mon</div><div class="dnum">17 Aug</div></div>
+        <div><h4><span class="tag rest">Slow day</span>Pool &amp; river</h4><p class="meta">Recover from two market hauls. Canoe at Lalinde/Trémolat with a picnic of your spoils, or a lazy pool day.</p></div>
+      </div>
+
+      <div class="day">
+        <div><div class="dow">Tue</div><div class="dnum">18 Aug</div></div>
+        <div>
+          <h4><span class="tag mkt">Market</span>Le Bugue</h4>
+          <p class="meta">~45 min. Riverside Tuesday market (seek out <b>Foie Gras Grolière</b>, 65 years in the family), then the Gouffre de Proumeyssac cavern &amp; Le Bournat next door.</p>
+          <p class="eat">🍴 Eat: terraces above the Vézère, or <b>La Ferme de Perdigat</b> / <b>Au Fil des Saisons</b> (Audrix) nearby.</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div><div class="dow">Wed</div><div class="dnum">19 Aug</div></div>
+        <div>
+          <h4><span class="tag mkt">Market</span>Sarlat — the grand one</h4>
+          <p class="meta">~1h15. The definitive Périgord market through a golden medieval town; visit the Marché Couvert in the old church. Pair with castle-and-canoe country.</p>
+          <p class="eat">🍴 Eat: bistros off Place de la Liberté; buy a picnic from the market for a riverside lunch at La Roque-Gageac.</p>
+        </div>
+      </div>
+
+      <div class="day star">
+        <div><div class="dow">Thu</div><div class="dnum">20 Aug</div></div>
+        <div>
+          <h4><span class="tag mkt">Market</span><span class="tag night">Night market</span>Monpazier by day · Issigeac by night</h4>
+          <p class="meta">Thursday market in <b>Monpazier</b>, the most perfect bastide (~55 min). Then the finale: <b>Issigeac Marché Gourmand Nocturne</b>, 7–11pm — producers' stalls, long communal tables, live music.</p>
+          <p class="eat">🍴 Lunch: <b>L'Auberge de la Bastide</b> or <b>Le Bistrot de la Place</b> on Monpazier's square. Dinner: the night market itself.</p>
+        </div>
+      </div>
+
+      <div class="day travel">
+        <div><div class="dow">Fri</div><div class="dnum">21 Aug</div></div>
+        <div><h4>Early departure</h4><p class="meta">Away first thing for the drive north to the Caen ferry (see “Drive home”).</p></div>
+      </div>
+
+    </div>
+    <div class="note">Village <b>night markets</b> run most summer evenings nearby — Beaumont-du-Périgord, Cadouin, Lalinde, Saussignac. Grab the tourist-office agenda on arrival; you could do two or three across the week.</div>
+  </section>
+
+  <!-- ===================== DAY-TRIP GENERATOR ===================== -->
+  <section id="generator">
+    <h2><span class="em">🎲</span> The day-trip generator</h2>
+    <p class="lead">Can't decide? Pick a mood — or hit <b>Surprise us</b> — and let the Périgord choose your day.</p>
+    <div class="gen">
+      <h3>What are we in the mood for?</h3>
+      <p class="g-lead">Filter by type, then spin. Everything here is within about an hour of the Manoir.</p>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">✨ Surprise us</button>
+        <button class="chip" data-cat="Cave">🕯 Caves</button>
+        <button class="chip" data-cat="Castle">🏰 Castles</button>
+        <button class="chip" data-cat="River">🛶 River</button>
+        <button class="chip" data-cat="Market">🧺 Markets</button>
+        <button class="chip" data-cat="Wine">🍷 Wine</button>
+        <button class="chip" data-cat="Village">🏘 Villages &amp; gardens</button>
+      </div>
+      <div class="gen-actions">
+        <button class="btn spin" id="spinBtn">🎲 Spin the day</button>
+      </div>
+      <div class="result empty" id="result">Choose a mood and spin…</div>
+    </div>
+  </section>
+
+  <!-- ===================== CAVES & CASTLES ===================== -->
+  <section id="caves">
+    <h2><span class="em">🏰</span> Caves &amp; castles — the good stuff</h2>
+    <p class="lead">You're on the doorstep of the richest concentration of prehistoric caves and medieval fortresses in Europe. Zennor and Felix will be in heaven; Florence too, with a bit of pacing.</p>
+
+    <h3>🕯 Caves</h3>
+    <div class="cards three">
+      <div class="card"><div class="dist">~1 hr</div><h4>Lascaux IV</h4><p>Montignac. A breath-taking full replica of the painted caves — the finest Ice-Age art on earth. Book a timed English tour ahead.</p></div>
+      <div class="card"><div class="dist">~45 min</div><h4>Grotte de Rouffignac</h4><p>The “Cave of 100 Mammoths,” explored by a little electric train deep underground. Cool on a hot day; a guaranteed kid-pleaser. No online booking — go in the morning.</p></div>
+      <div class="card"><div class="dist">~45 min</div><h4>Gouffre de Proumeyssac</h4><p>Le Bugue. A vast “crystal cathedral” chasm; you can even descend by suspended basket. Pair with Le Bournat living-village.</p></div>
+      <div class="card"><div class="dist">~50 min</div><h4>Font-de-Gaume</h4><p>Les Eyzies. One of the last caves with <em>original</em> polychrome paintings you can still see. Tiny daily numbers — book well ahead or arrive at dawn.</p></div>
+      <div class="card"><div class="dist">~1h05</div><h4>Grotte du Grand Roc</h4><p>Les Eyzies. A glittering gallery of rare crystal formations along a cliff walk over the Vézère — shorter and easy for Florence.</p></div>
+      <div class="card"><div class="dist">~50 min</div><h4>Grotte de Villars</h4><p>Prehistoric paintings <em>and</em> spectacular concretions, with a nearby château — a good two-in-one to the north.</p></div>
+    </div>
+
+    <h3>🏰 Castles</h3>
+    <div class="cards three">
+      <div class="card"><div class="dist">~1h15</div><h4>Château de Castelnaud</h4><p>Medieval warfare museum with working trebuchet &amp; catapult demos. The kids' favourite, guaranteed.</p></div>
+      <div class="card"><div class="dist">~1h15</div><h4>Château de Beynac</h4><p>Castelnaud's great rival across the river — sheer walls, Hundred Years' War drama, film-set views. (Richard the Lionheart held it.)</p></div>
+      <div class="card"><div class="dist">~35 min</div><h4>Château de Bridoire</h4><p>Near Monbazillac — the “castle of games”: 100+ old-fashioned games to play in the rooms and grounds. Brilliant for all three children.</p></div>
+      <div class="card"><div class="dist">~45 min</div><h4>Château de Biron</h4><p>A colossal hilltop fortress above Monpazier — eight centuries of building, dizzying views, easy to combine with the Thursday market.</p></div>
+      <div class="card"><div class="dist">~1h15</div><h4>Château des Milandes</h4><p>Josephine Baker's fairy-tale château with a superb <b>birds-of-prey flying show</b> — a big family hit.</p></div>
+      <div class="card"><div class="dist">~30 min</div><h4>Château de Monbazillac</h4><p>A handsome wine château to tour, sweeping vineyard views, and a tasting of the golden sweet wine. Kids roam the grounds.</p></div>
+    </div>
+    <div class="note river">🛶 <b>The classic combo:</b> canoe from <b>La Roque-Gageac</b> down beneath Castelnaud and Beynac, land for a castle and a picnic, then drift on. One perfect Périgord day (~1h15 to the put-in).</div>
+  </section>
+
+  <!-- ===================== BIKE HIRE ===================== -->
+  <section id="bikes">
+    <h2><span class="em">🚲</span> Bikes for the family</h2>
+    <p class="lead">Beyond Jonathan's 30–40-mile road loops, here's where to hire bikes for everyone — the flat <b>Vallée de l'Isle greenway</b> is the easy, traffic-free win with Florence in tow.</p>
+    <div class="cards">
+      <div class="card"><div class="dist">Lalinde · ~40 min</div><h4>Biking Dordogne</h4><p>On the river near the greenway — adult &amp; children's bikes, e-bikes, trailers and child seats. Ask about delivery to the Manoir.</p></div>
+      <div class="card"><div class="dist">Monpazier · ~55 min</div><h4>Cyclexplore</h4><p>Family and electric bikes in bastide country — combine with the Thursday market and Château de Biron.</p></div>
+      <div class="card"><div class="dist">Bergerac · ~30 min</div><h4>MBS — Mobility Bike Solution</h4><p>Town-based e-bike hire; handy if you're already in Bergerac for the market.</p></div>
+      <div class="card"><div class="dist">Creysse · ~30 min</div><h4>Cyrano Canoë-VTT</h4><p>Mountain bikes alongside canoe hire on the Dordogne — a bikes-and-boats day in one stop.</p></div>
+    </div>
+    <div class="note">Best family ride: drive to <b>Saint-Astier</b> (~20 min) or <b>Neuvic</b>, hire from the riverside club, and roll the flat, car-free greenway along the Isle — turn round whenever the smallest legs say so.</div>
+  </section>
+
+  <!-- ===================== EATING ===================== -->
+  <section id="eat">
+    <h2><span class="em">🍽️</span> Where to eat near home</h2>
+    <div class="two">
+      <div>
+        <h3>Easy &amp; close (5–15 min)</h3>
+        <ul class="tidy">
+          <li><b>L'Auberge de Jaure</b> — village auberge (~5 min).</li>
+          <li><b>Le Tropicana</b> — Logis hotel-restaurant, good with kids (~9 min).</li>
+          <li><b>L'Estaminet</b>, Manzac-sur-Vern (~10 min).</li>
+          <li><b>Vergt</b> (~15 min) — pizzerias &amp; brasseries.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Worth the drive / a grown-up night</h3>
+        <ul class="tidy">
+          <li><b>Bergerac</b> riverside (~30 min) — Le River Side, D'un Terroir à l'Autre.</li>
+          <li><b>La Tour des Vents</b>, Monbazillac (~35 min) — Michelin star over the vines.</li>
+          <li><b>Le Vieux Logis</b>, Trémolat (~40 min) — starred, with a relaxed bistro too.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">Peak August: <b>book a day ahead</b>, and ask Thierry &amp; Charlotte for the local table that's on form — they may also do a table d'hôtes.</div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section id="history">
+    <h2><span class="em">📜</span> A deep dive — the Périgord's story</h2>
+    <p class="lead">Read this over a glass of Bergerac; it'll make every cave, castle and cheese stall mean more.</p>
+
+    <div class="era">
+      <div class="when">17,000 BC</div>
+      <div><h4>The cradle of art</h4><p>The Vézère valley, a short drive east, holds the densest cluster of Ice-Age painted caves on earth — Lascaux above all, plus Font-de-Gaume and Rouffignac. This is where <b>Cro-Magnon</b> people (named after a rock shelter at Les Eyzies) left bison, horses and mammoths on the walls. UNESCO protects fifteen sites here; you're holidaying in humanity's first art gallery.</p></div>
+    </div>
+    <div class="era">
+      <div class="when">200 BC – 400 AD</div>
+      <div><h4>Petrocorii &amp; Rome</h4><p>The Gaulish tribe of the <b>Petrocorii</b> gave “Périgord” its name. Their town, <b>Vesunna</b> (Périgueux), grew into a fine Gallo-Roman city — its temple tower and the elegant Vesunna museum still stand. Périgueux's later medieval quarter grew up around the domed, Byzantine-looking cathedral of Saint-Front.</p></div>
+    </div>
+    <div class="era">
+      <div class="when">1100 – 1450</div>
+      <div><h4>The English frontier &amp; the Hundred Years' War</h4><p>Through Eleanor of Aquitaine's marriage, this became a front line between the English (Plantagenet) and French crowns. The Dordogne river was the border — which is why <b>Beynac</b> (French) glowers across the water at <b>Castelnaud</b> (English). To hold territory both sides founded <b>bastides</b>, planned grid-towns around arcaded squares: <b>Monpazier</b> (1284) is the textbook example, with Beaumont and Eymet nearby.</p></div>
+    </div>
+    <div class="era">
+      <div class="when">1550 – 1600</div>
+      <div><h4>Wars of Religion</h4><p><b>Bergerac</b> became a Protestant (Huguenot) stronghold; the <b>Peace of Bergerac</b> was signed here in 1577. The hilltop <b>Château de Monbazillac</b> dates from this era — and the real <b>Cyrano de Bergerac</b> (Savinien de Cyrano, a 17th-century soldier-writer) lent the town the name Edmond Rostand made immortal three centuries later.</p></div>
+    </div>
+    <div class="era">
+      <div class="when">The table</div>
+      <div><h4>Why the food is like this</h4><p>Poor limestone soil that suits few crops turned out to be perfect for the things you'll eat all week: <b>walnuts</b> and walnut oil; <b>ceps</b> from the oak woods; the famous <b>black truffle</b>, the “black diamond of the Périgord”; <b>foie gras</b> and confit from the ducks and geese of the south-west; the <b>strawberries of Vergt</b> on your doorstep. In the glass: dry and red <b>Bergerac</b> and <b>Pécharmant</b>, and the honeyed, noble-rot <b>Monbazillac</b> — with a modern organic movement led by growers like Château Feely.</p></div>
+    </div>
+    <div class="era">
+      <div class="when">Today</div>
+      <div><h4>A living landscape</h4><p>None of this is behind glass. The bastide squares still hold their markets on the day they were granted 700 years ago; the châteaux look over working vineyards; and the caves sit above villages where the duck on the market stall came from the next farm. That continuity — history you can eat — is the Périgord's real magic.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== DRIVE HOME ===================== -->
+  <section id="back">
+    <h2><span class="em">⚓</span> The drive home · the Manoir → Caen</h2>
+    <p class="lead">Your return ferry sails from <b>Caen (Ouistreham)</b>, so Friday 21st is a big drive north — ~730 km, about 7 hours before stops.</p>
+    <div class="mapwrap">
+      <iframe loading="lazy" title="Route from Le Manoir de Beauregard to Caen / Ouistreham ferry" src="https://maps.google.com/maps?saddr=Le%20Manoir%20de%20Beauregard%2C%20Clermont-de-Beauregard&daddr=Ouistreham%20Ferry%20Terminal&output=embed"></iframe>
+      <div class="mapbar">
+        <span>The Manoir → Périgueux → Poitiers → Tours → Le Mans → Caen (Ouistreham)</span>
+        <a class="btn" href="https://www.google.com/maps/dir/Le+Manoir+de+Beauregard,+Clermont-de-Beauregard/Ouistreham+Ferry+Terminal" target="_blank" rel="noopener">Directions ↗</a>
+      </div>
+    </div>
+    <div class="note"><b>⛴ When to leave — confirm your sailing on the ticket first.</b> Brittany Ferries' Ouistreham → Portsmouth runs usually depart either <b>early–mid afternoon (~14:30)</b> or <b>overnight (~22:30–23:00)</b>.
+      <ul class="tidy" style="margin-top:8px">
+        <li><b>If overnight (~23:00):</b> leave the Manoir around <b>09:00</b>, take a relaxed lunch near Tours, reach Ouistreham ~17:30 and have a seafood supper by the marina before boarding. The gentlest option with the kids.</li>
+        <li><b>If mid-afternoon (~14:30):</b> you'd need to be away by <b>05:30–06:00</b> and drive straight through — tight, so double-check before committing.</li>
+      </ul>
+    </div>
+    <div class="cards three">
+      <div class="card"><div class="dist">Coffee · ~30 min in</div><h4>Périgueux</h4><p>A civilised first stop to caffeinate and grab road snacks from the market town before the motorway.</p></div>
+      <div class="card"><div class="dist">Lunch · ~3½ hrs in</div><h4>Chauvigny or Sainte-Maure</h4><p>Break near Poitiers: the medieval hill-town of <b>Chauvigny</b> for a stretch and a bite, or return to <b>Sainte-Maure-de-Touraine</b>.</p></div>
+      <div class="card"><div class="dist">Supper · at the port</div><h4>Ouistreham / Caen</h4><p>Moules-frites and oysters by the Ouistreham marina, or the lively Rue du Vaugueux in old Caen if you have time before an overnight boat.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="foot">
+  <div class="rule"></div>
+  Made for the Brown &amp; Cowie families · Périgord, August 2026<br>Bon appétit et bonne route 🍷
+</div>
+
+<script>
+  const TRIPS = [
+    {cat:"Cave", name:"Lascaux IV", dist:"Montignac · ~1 hr", blurb:"The world's finest Ice-Age cave art, in a stunning full replica. Book a timed English tour."},
+    {cat:"Cave", name:"Grotte de Rouffignac", dist:"~45 min", blurb:"The Cave of 100 Mammoths — ride a little electric train deep underground. A kid-pleaser and cool on a hot day."},
+    {cat:"Cave", name:"Gouffre de Proumeyssac", dist:"Le Bugue · ~45 min", blurb:"A vast crystal chasm you can descend by basket. Pair with Le Bournat living-village next door."},
+    {cat:"Cave", name:"Font-de-Gaume", dist:"Les Eyzies · ~50 min", blurb:"Original polychrome paintings you can still see with your own eyes. Book far ahead — tiny numbers."},
+    {cat:"Cave", name:"Grotte du Grand Roc", dist:"Les Eyzies · ~1h05", blurb:"A glittering gallery of rare crystals along a cliff walk above the Vézère. Short and easy for Florence."},
+    {cat:"Castle", name:"Château de Castelnaud", dist:"~1h15", blurb:"Medieval warfare museum with working trebuchet demos. Zennor and Felix will love it."},
+    {cat:"Castle", name:"Château de Beynac", dist:"~1h15", blurb:"Sheer cliff-top walls and Hundred Years' War drama, facing its old rival Castelnaud."},
+    {cat:"Castle", name:"Château de Bridoire", dist:"~35 min", blurb:"The 'castle of games' — 100+ old-fashioned games to play indoors and out. Perfect for all three children."},
+    {cat:"Castle", name:"Château de Biron", dist:"~45 min", blurb:"A colossal hilltop fortress above Monpazier — combine with the Thursday market."},
+    {cat:"Castle", name:"Château des Milandes", dist:"~1h15", blurb:"Josephine Baker's château with a brilliant birds-of-prey flying show."},
+    {cat:"River", name:"Canoe La Roque-Gageac → Castelnaud", dist:"~1h15 to put-in", blurb:"The postcard paddle beneath clifftop castles. One perfect full day; land for a picnic."},
+    {cat:"River", name:"Canoe at Lalinde & Trémolat", dist:"~40 min", blurb:"Calm, pretty water around the famous Cingle de Trémolat loop. Closest gentle family paddle."},
+    {cat:"River", name:"Canoe from Limeuil", dist:"~50 min", blurb:"Set off where the Vézère meets the Dordogne, below one of France's prettiest villages."},
+    {cat:"Market", name:"Issigeac Sunday market", dist:"~40 min", blurb:"One of France's great markets, filling a circular medieval village. Go by 9:30 and eat your way round."},
+    {cat:"Market", name:"Sarlat market (Wed & Sat)", dist:"~1h15", blurb:"The grand Périgord market through a golden medieval town. Buy a picnic for the riverside."},
+    {cat:"Market", name:"Monpazier Thursday market", dist:"~55 min", blurb:"Market day in the most perfect bastide — arcaded square, then Château de Biron above."},
+    {cat:"Wine", name:"Château de Monbazillac", dist:"~30 min", blurb:"Tour a real wine château, drink the golden sweet wine, let the kids roam the vines."},
+    {cat:"Wine", name:"Château Feely, Saussignac", dist:"~40 min", blurb:"Organic/biodynamic estate with proper tours. You're already on Caro Feely's list — email ahead."},
+    {cat:"Wine", name:"Pécharmant cellars", dist:"~30 min", blurb:"The area's best reds, just north-east of Bergerac — a small cellar-door tasting for the grown-ups."},
+    {cat:"Village", name:"Sarlat old town", dist:"~1h15", blurb:"Honey-stone lanes, foie-gras shops and the covered market in a deconsecrated church."},
+    {cat:"Village", name:"Les Jardins de Marqueyssac", dist:"~1h15", blurb:"Clifftop boxwood gardens, peacocks, kids' trails and the best view in the valley."},
+    {cat:"Village", name:"Limeuil & the confluence", dist:"~50 min", blurb:"A 'plus beau village' tumbling to the river, with a lovely panoramic garden up top."},
+    {cat:"Village", name:"Bergerac old town", dist:"~30 min", blurb:"Cyrano's town — half-timbered lanes, the wine house in a cloister, and a gabarre boat trip."}
+  ];
+
+  let activeCat = "all";
+  const chips = document.getElementById('chips');
+  const result = document.getElementById('result');
+  const spinBtn = document.getElementById('spinBtn');
+  let last = null;
+
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if(!b) return;
+    activeCat = b.dataset.cat;
+    [...chips.children].forEach(c => c.classList.toggle('active', c===b));
+    spin();
+  });
+
+  function spin(){
+    const pool = TRIPS.filter(t => activeCat==="all" || t.cat===activeCat);
+    let pick = pool[Math.floor(Math.random()*pool.length)];
+    if(pool.length>1){ let n=0; while(pick===last && n<8){ pick=pool[Math.floor(Math.random()*pool.length)]; n++; } }
+    last = pick;
+    result.classList.remove('empty');
+    result.style.opacity = 0;
+    setTimeout(()=>{
+      result.innerHTML =
+        '<div class="r-cat">'+catLabel(pick.cat)+'</div>'+
+        '<h4>'+pick.name+'</h4>'+
+        '<div class="r-dist">'+pick.dist+'</div>'+
+        '<p>'+pick.blurb+'</p>';
+      result.style.transition='opacity .25s'; result.style.opacity=1;
+    },120);
+  }
+  function catLabel(c){
+    return ({Cave:'🕯 Cave',Castle:'🏰 Castle',River:'🛶 River day',Market:'🧺 Market',Wine:'🍷 Wine',Village:'🏘 Village / garden'})[c]||c;
+  }
+  spinBtn.addEventListener('click', spin);
+</script>
+
+</body>
+</html>
